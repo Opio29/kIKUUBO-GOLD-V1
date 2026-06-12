@@ -1,0 +1,513 @@
+/* src/app/globals.css */
+
+:root {
+  /* Colors - HSL Tailored for Luxury Kikuubo Gold Theme */
+  --primary-hue: 43;
+  --primary-sat: 70%;
+  --primary-light: 50%;
+  
+  /* Gold Accent */
+  --gold: hsl(var(--primary-hue), var(--primary-sat), var(--primary-light));
+  --gold-light: hsl(var(--primary-hue), var(--primary-sat), 65%);
+  --gold-dark: hsl(var(--primary-hue), var(--primary-sat), 35%);
+  --gold-hover: hsl(var(--primary-hue), var(--primary-sat), 45%);
+  /* Deep Red & Gold Accent */
+  --red-deep: #8B1A1A;
+  --red-light: #C44040;
+  --red-soft: rgba(139, 26, 26, 0.08);
+  --red-gold-gradient: linear-gradient(135deg, hsl(38, 70%, 42%) 0%, hsl(355, 65%, 30%) 100%);
+  --gold-red-gradient: linear-gradient(135deg, hsl(355, 65%, 30%) 0%, hsl(38, 70%, 42%) 100%);
+  --gold-gradient: linear-gradient(135deg, hsl(38, 70%, 45%) 0%, hsl(355, 55%, 32%) 100%);
+
+  /* Shared opacity helpers */
+  --overlay-dark: rgba(28, 27, 24, 0.6);
+  --overlay-dark-heavy: rgba(28, 27, 24, 0.95);
+  --white-90: rgba(255, 255, 255, 0.9);
+  --placeholder-bg: #eae5db;
+  --placeholder-bg-light: #f5f2eb;
+
+  --gold-8: rgba(212, 175, 55, 0.08);
+  --gold-10: rgba(212, 175, 55, 0.1);
+  --gold-12: rgba(212, 175, 55, 0.12);
+  --warm-white: #FAF9F6;
+  
+  /* Neutral Palette - Cream/Sand Light Mode */
+  --background: #fbf9f4;
+  --foreground: #1c1b18;
+  --card-bg: #ffffff;
+  --card-border: rgba(212, 175, 55, 0.15);
+  --input-bg: #ffffff;
+  --border: #e8e3d5;
+  --text-primary: #211f1c;
+  --text-secondary: #6e675b;
+  --text-muted: #9e9585;
+  
+  /* Status Colors */
+  --success: hsl(142, 76%, 36%);
+  --success-bg: hsl(142, 76%, 95%);
+  --info: hsl(217, 91%, 60%);
+  --info-bg: hsl(217, 91%, 95%);
+  --warning: hsl(38, 92%, 50%);
+  --warning-bg: hsl(38, 92%, 95%);
+  --error: hsl(0, 84%, 60%);
+  --error-bg: hsl(0, 84%, 96%);
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), monospace;
+  
+  /* Details */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 30px;
+  --shadow-sm: 0 2px 8px rgba(33, 31, 28, 0.04);
+  --shadow-md: 0 8px 20px rgba(33, 31, 28, 0.08);
+  --shadow-lg: 0 16px 36px rgba(212, 175, 55, 0.08);
+  --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-fast: all 0.15s ease;
+}
+
+/* Dark Mode Theme */
+[data-theme="dark"] {
+  --background: #0f0e0c;
+  --foreground: #f4f3f0;
+  --card-bg: #1a1814;
+  --card-border: rgba(139, 26, 26, 0.2);
+  --input-bg: #211f1a;
+  --border: #2e2a22;
+  --text-primary: #f4f3f0;
+  --text-secondary: #b5ac9e;
+  --text-muted: #807768;
+  
+  --success-bg: rgba(46, 117, 89, 0.15);
+  --info-bg: rgba(30, 88, 169, 0.15);
+  --warning-bg: rgba(180, 120, 20, 0.15);
+  --error-bg: rgba(180, 40, 40, 0.15);
+  
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 20px 48px rgba(139, 26, 26, 0.12);
+}
+
+/* Reset and Core Layout */
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  outline: none;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--background);
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  overflow-x: hidden;
+  background-image: radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.02) 0%, transparent 40%),
+                    radial-gradient(circle at 90% 80%, rgba(139, 26, 26, 0.02) 0%, transparent 40%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Typography Helpers */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+  margin-bottom: 0.5em;
+}
+
+p {
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* Premium Layout utilities */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.grid-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 32px;
+}
+
+@media (max-width: 640px) {
+  .grid-products {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Glassmorphism Card Style */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 26, 26, 0.25);
+  box-shadow: var(--shadow-md);
+}
+
+/* Premium Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  transition: var(--transition);
+  text-align: center;
+}
+
+.btn-gold {
+  background: var(--gold-gradient);
+  color: #1c1b18;
+  box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
+  text-shadow: 0 0.5px 1px rgba(255, 255, 255, 0.3);
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, hsl(45, 80%, 65%) 0%, hsl(38, 75%, 48%) 100%);
+  transform: scale(1.02);
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-primary);
+  border: 1.5px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: rgba(212, 175, 55, 0.05);
+  border-color: var(--gold);
+}
+
+.btn-dark {
+  background: #1c1b18;
+  color: #ffffff;
+}
+
+.btn-dark:hover {
+  background: #2d2b27;
+  transform: translateY(-2px);
+}
+
+.btn-text {
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 8px 12px;
+}
+
+.btn-text:hover {
+  color: var(--gold);
+  background: rgba(212, 175, 55, 0.05);
+}
+
+/* Inputs & Form Styling */
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 12px 16px;
+  background-color: var(--input-bg);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  transition: var(--transition-fast);
+}
+
+.form-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: var(--radius-xl);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-gold {
+  background-color: rgba(212, 175, 55, 0.15);
+  color: var(--gold-dark);
+}
+
+.badge-success {
+  background-color: var(--success-bg);
+  color: var(--success);
+}
+
+.badge-error {
+  background-color: var(--error-bg);
+  color: var(--error);
+}
+
+.badge-info {
+  background-color: var(--info-bg);
+  color: var(--info);
+}
+
+/* Micro Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleUp {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+.animate-slide {
+  animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scale {
+  animation: scaleUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scrollbar customization */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* ========================
+   Mobile-First Responsive
+   ======================== */
+
+/* Product card image error fallback */
+.img-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eae5db 0%, #f5f2eb 100%);
+  font-size: 2.5rem;
+  color: var(--text-muted);
+}
+
+/* Responsive grid overrides */
+@media (max-width: 900px) {
+  .grid-products {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .grid-products {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+}
+
+/* Browse page layout */
+@media (max-width: 900px) {
+  .browse-layout {
+    flex-direction: column !important;
+  }
+
+  .browse-sidebar {
+    width: 100% !important;
+    position: static !important;
+  }
+}
+
+/* Product detail page */
+@media (max-width: 900px) {
+  .product-grid {
+    grid-template-columns: 1fr !important;
+    gap: 32px !important;
+  }
+
+  .product-main-img {
+    height: 380px !important;
+  }
+}
+
+/* Cart page */
+@media (max-width: 900px) {
+  .cart-layout {
+    flex-direction: column !important;
+  }
+
+  .cart-sidebar {
+    width: 100% !important;
+  }
+}
+
+/* Vendor dashboard */
+@media (max-width: 900px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Hero section */
+@media (max-width: 768px) {
+  .hero-container {
+    flex-direction: column !important;
+    gap: 32px !important;
+    text-align: center;
+  }
+
+  .hero-title {
+    font-size: 2.25rem !important;
+  }
+
+  .hero-btns {
+    justify-content: center !important;
+  }
+
+  .hero-image-container {
+    display: none !important;
+  }
+}
+
+/* Section padding on mobile */
+@media (max-width: 768px) {
+  .section-mobile-pad {
+    padding: 48px 0 !important;
+  }
+}
+
+/* Page headers on mobile */
+@media (max-width: 640px) {
+  .page-title {
+    font-size: 1.75rem !important;
+  }
+}
+
+/* Form containers on mobile */
+@media (max-width: 640px) {
+  .auth-card {
+    padding: 24px 20px !important;
+    margin: 0 !important;
+    border-radius: var(--radius-md) !important;
+  }
+}
+
+/* Toast positioning */
+@media (max-width: 480px) {
+  .toast-mobile {
+    bottom: 16px !important;
+    left: 16px !important;
+    right: 16px !important;
+    width: auto !important;
+  }
+}
+
+/* Gold shimmer animation for loading states */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--border) 25%,
+    var(--card-bg) 50%,
+    var(--border) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* Smooth page transitions */
+main {
+  animation: fadeIn 0.3s ease-out;
+}
+
+/* Category card hover text color */
+.category-card-link:hover h3 {
+  color: var(--gold) !important;
+}
